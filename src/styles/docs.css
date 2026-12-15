@@ -69,12 +69,39 @@ h1 {
 .sl-markdown-content table {
   display: table;
   width: 100%;
+  min-width: max-content;
+  margin: 0;
   border-collapse: collapse;
   background: #fff;
+}
+.table-wrap {
+  position: relative;
+  background: #fff;
+  margin: 1rem 0;
   border: 1px solid var(--sl-color-hairline);
   border-radius: 16px;
   overflow: hidden;
 }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll table th,
+.table-scroll table td { white-space: nowrap; }
+/* Inner edge shadows hint that the table scrolls; toggled by public/js/table-scroll.js. */
+.table-wrap::before,
+.table-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 1;
+}
+.table-wrap::before { left: 0; background: linear-gradient(to right, rgb(0 0 0 / 0.18), transparent); }
+.table-wrap::after { right: 0; background: linear-gradient(to left, rgb(0 0 0 / 0.18), transparent); }
+.table-wrap.can-scroll-left::before,
+.table-wrap.can-scroll-right::after { opacity: 1; }
 .sl-markdown-content :is(th, td) {
   padding: 12px 18px;
   border: 0;
@@ -166,4 +193,59 @@ site-search button[data-open-modal] {
   border-inline-start: 3px solid var(--sl-color-accent);
   border-radius: 16px;
   color: var(--sl-color-text);
+}
+
+/* Mod names in tables (e.g. supported mods) are bold, in the accent color. */
+.sl-markdown-content td strong {
+  color: var(--sl-color-accent);
+  font-weight: 700;
+}
+
+/* Download button in the supported-mods table. */
+.sl-markdown-content a.dl-btn {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--sl-color-accent);
+  color: #fff;
+  font-size: var(--sl-text-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sl-markdown-content a.dl-btn:hover { background: var(--sl-color-accent-high); }
+
+/* Wider content on the supported-mods page (the only page with download buttons). */
+html:has(a.dl-btn) {
+  --sl-content-width: 64rem;
+}
+
+/* Author credit shown under a mod's name. */
+.sl-markdown-content .mod-author {
+  display: block;
+  margin-top: -0.2em;
+  margin-left: 1.55em;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  font-weight: 400;
+}
+.sl-markdown-content .mod-author a { color: var(--sl-color-gray-3); text-decoration: none; }
+.sl-markdown-content .mod-author a:hover { color: var(--sl-color-accent-high); text-decoration: underline; }
+
+/* Expand/collapse toggle for mods that have sub-rows (see public/js/table-collapse.js). */
+.sl-markdown-content tr[hidden] { display: none; }
+.sl-markdown-content button.row-toggle {
+  display: block;
+  margin: 0.35rem 0 0 1.55em;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sl-color-gray-3);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.sl-markdown-content button.row-toggle:hover {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-accent-high);
 }

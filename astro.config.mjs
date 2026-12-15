@@ -12,6 +12,10 @@ export default defineConfig({
       expressiveCode: { themes: ['github-light'] },
       logo: { src: './public/assets/icon.png', alt: '' },
       favicon: '/assets/icon.png',
+      head: [
+        { tag: 'script', attrs: { src: '/js/table-scroll.js', defer: true } },
+        { tag: 'script', attrs: { src: '/js/table-collapse.js', defer: true } },
+      ],
       social: [
         { icon: 'heart', label: 'Support Saif on Ko-fi', href: 'https://ko-fi.com/musa11971' },
         { icon: 'github', label: 'GitHub', href: 'https://github.com/saif-runtime/saif-runtime' },
